@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="hero">
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to access the dashboard.</p>
+      </div>
+      <div class="card">
+        <form id="loginForm">
+          <label for="loginIdentifier">Username or Email</label>
+          <input id="loginIdentifier" required />
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" minlength="8" required />
+
+          <button type="submit">Login</button>
+          <p id="loginMessage" class="muted"></p>
+        </form>
+        <p class="muted">
+          New here? <a href="/signup.html">Create an account</a>
+        </p>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

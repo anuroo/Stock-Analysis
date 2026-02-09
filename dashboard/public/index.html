@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relative Performance Momentum Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Relative Performance + RSI Momentum</p>
+          <h1>Market Momentum Dashboard</h1>
+          <p class="subtitle">
+            Identify what is outperforming the Nifty while staying technically strong.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-card">
+            <span class="meta-label">Data Source</span>
+            <span class="meta-value">Local precomputed files</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Rule</span>
+            <span class="meta-value">RelPerf &gt; 0 and RSI &gt; Nifty RSI</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="overview">
+        <h2>Market Overview</h2>
+        <div class="overview-grid">
+          <div class="overview-card">
+            <span class="label">Sectors analyzed</span>
+            <span class="value" id="totalSectors">0</span>
+          </div>
+          <div class="overview-card highlight">
+            <span class="label">Outperforming sectors</span>
+            <span class="value" id="outperformingSectors">0</span>
+          </div>
+          <div class="overview-card">
+            <span class="label">Nifty 500 stocks</span>
+            <span class="value" id="totalStocks">0</span>
+          </div>
+          <div class="overview-card highlight">
+            <span class="label">Outperforming stocks</span>
+            <span class="value" id="outperformingStocks">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Sector Performance</h2>
+          <div class="panel-controls">
+            <label>
+              Sort by
+              <select id="sectorSort">
+                <option value="relative_performance">Relative Performance</option>
+                <option value="sector_rsi">Sector RSI</option>
+              </select>
+            </label>
+            <button id="sectorSortDir" class="ghost">Desc</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Sector</th>
+                <th>Rel Perf (6M)</th>
+                <th>Sector RSI</th>
+                <th>Nifty RSI</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="sectorTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Nifty 500 Stock Performance</h2>
+          <div class="panel-controls">
+            <label class="checkbox">
+              <input type="checkbox" id="stockOutperformingOnly" />
+              Show outperforming only
+            </label>
+            <label>
+              Sector
+              <select id="stockSectorFilter"></select>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Stock</th>
+                <th>Sector</th>
+                <th>Rel Perf (6M)</th>
+                <th>Stock RSI</th>
+                <th>Nifty RSI</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="stockTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Visual Insights</h2>
+          <p class="subtitle">Sector momentum and top outperforming stocks.</p>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Relative Performance by Sector</h3>
+            <canvas id="sectorChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Top 20 Outperforming Stocks</h3>
+            <canvas id="topStocksChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Outperforming Stocks by Sector</h3>
+            <canvas id="sectorCountChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Momentum dashboard built from local data. No prediction, no signals.
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# Local DB / secrets
+app.db
+.env
+
+# Data folders (local only)
+Sectors/
+Nifty 500/
+Nifty 50/
+F&O/
+Defensive Momentum Screener/
+Nifty_Momentum_Screener_Methodology.pdf
+
+# Misc
+*.log

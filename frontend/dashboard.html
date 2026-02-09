@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container" id="dashboardRoot">
+      <div class="nav">
+        <div>
+          <h1>Momentum Dashboard</h1>
+          <p class="muted" id="lastUpdated">Last Updated on ...</p>
+        </div>
+        <button id="logoutBtn">Logout</button>
+      </div>
+
+      <div class="hero">
+        <h2 id="welcomeText">Loading...</h2>
+        <p class="muted">Protected analytics powered by JWT auth.</p>
+      </div>
+
+      <div class="grid" id="cardGrid"></div>
+
+      <div class="card" style="margin-top: 24px;">
+        <div class="table-header">
+          <div>
+            <h3>Sector-wise Stocks</h3>
+            <p class="muted">
+              View top performers and outperforming stocks within a sector.
+            </p>
+          </div>
+          <div class="filters">
+            <label class="filter-control">
+              Sector
+              <select id="sectorWiseFilter"></select>
+            </label>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card" style="padding: 16px;">
+            <h4 style="margin: 0 0 10px;">Top Stocks in Sector</h4>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Stock</th>
+                  <th>Rel Perf (6M)</th>
+                  <th>RSI</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sectorTopStocksBody"></tbody>
+            </table>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <h4 style="margin: 0 0 10px;">Outperforming in Sector</h4>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Stock</th>
+                  <th>Rel Perf (6M)</th>
+                  <th>RSI</th>
+                </tr>
+              </thead>
+              <tbody id="sectorOutperformingBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 24px;">
+        <div class="table-header">
+          <div>
+            <h3>Stock Details</h3>
+            <p class="muted">Filter by sector or show only outperforming stocks.</p>
+          </div>
+          <div class="filters">
+            <label class="filter-control">
+              <input type="checkbox" id="stockOutperformingOnly" />
+              Outperforming only
+            </label>
+            <label class="filter-control">
+              Sector
+              <select id="stockSectorFilter"></select>
+            </label>
+          </div>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>Sector</th>
+              <th>Rel Perf (6M)</th>
+              <th>Stock RSI</th>
+              <th>Nifty RSI</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

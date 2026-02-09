@@ -1,0 +1,22 @@
+trigger: none
+
+schedules:
+  - cron: "30 15 * * 5" # 9:00 PM IST (UTC+5:30) every Friday
+    displayName: "Weekly refresh (Friday 9 PM IST)"
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: "ubuntu-latest"
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.11"
+    displayName: "Use Python 3.11"
+
+  - script: |
+      python update_data.py
+    displayName: "Run weekly data refresh"

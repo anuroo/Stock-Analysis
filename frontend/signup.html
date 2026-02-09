@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="hero">
+        <h1>Create your account</h1>
+        <p class="muted">Access the momentum dashboard securely.</p>
+      </div>
+      <div class="card">
+        <form id="signupForm">
+          <label for="signupUsername">Username</label>
+          <input id="signupUsername" required />
+
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" type="email" required />
+
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" minlength="8" required />
+
+          <button type="submit">Sign Up</button>
+          <p id="signupMessage" class="muted"></p>
+        </form>
+        <p class="muted">
+          Already have an account? <a href="/login.html">Log in</a>
+        </p>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
